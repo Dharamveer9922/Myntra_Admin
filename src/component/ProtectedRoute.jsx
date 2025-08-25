@@ -1,9 +1,8 @@
-// src/components/ProtectedRoute.jsx
-import { Navigate, Outlet } from 'react-router-dom';
+import React from "react";
+import { Navigate } from "react-router-dom";
 
-const ProtectedRoute = () => {
-  const isLoggedIn = localStorage.getItem("isLoggedIn") === "true";
-  return isLoggedIn ? <Outlet /> : <Navigate to="/" />;
-};
-
-export default ProtectedRoute;
+export default function ProtectedRoute({ children }) {
+  const user = localStorage.getItem("user");
+  if (!user) return <Navigate to="/login" replace />;
+  return children;
+}
